@@ -1,0 +1,72 @@
+# Kidney Cancer Classification Configuration
+
+# Data settings
+data:
+  train_dir: "data/kidney-tumor-disease--1/train"
+  val_dir: "data/kidney-tumor-disease--1/valid"
+  test_dir: "data/kidney-tumor-disease--1/test"
+  image_size: 331  # NASNet-Large input size
+  num_classes: 2
+  class_names: ["Normal", "Tumor"]
+
+# Model settings
+model:
+  architecture: "nasnetalarge"
+  pretrained: true
+  num_classes: 2
+
+# Training settings
+training:
+  batch_size: 32
+  num_epochs: 30
+  num_workers: 4
+
+  # Optimizer
+  optimizer:
+    type: "AdamW"
+    lr: 0.0003  # 3e-4
+    weight_decay: 0.05
+    eps: 1e-8
+
+  # Scheduler
+  scheduler:
+    type: "ReduceLROnPlateau"
+    mode: "max"
+    factor: 0.5
+    patience: 3
+
+  # Regularization
+  gradient_clip: 1.0
+  use_amp: true  # Mixed precision training
+
+  # Early stopping
+  early_stopping:
+    patience: 5
+    metric: "f1"  # Optimize for F1 score
+
+# Data augmentation (currently minimal for medical images)
+augmentation:
+  enabled: false
+  # Add augmentation settings here if needed
+
+# Class balancing
+class_balancing:
+  use_weighted_sampler: true
+  use_weighted_loss: true
+
+# Evaluation settings
+evaluation:
+  metrics: ["accuracy", "precision", "recall", "f1_score", "roc_auc"]
+  save_plots: true
+
+# Output settings
+output:
+  save_dir: "results"
+  model_save_path: "models/best_model.pth"
+  log_interval: 10  # Log every N batches
+
+# Device settings
+device: "cuda"  # Options: "cuda", "cpu"
+
+# Random seed for reproducibility
+seed: 42

@@ -1,0 +1,65 @@
+[project]
+name = "amina-opensource"
+version = "0.1.0"
+description = "Kidney cancer classification using NASNet-Large with adapter layers for medical image analysis"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    {name = "achraf Abbaoui", email = "your.email@example.com"}
+]
+license = {text = "MIT"}
+keywords = ["deep-learning", "medical-imaging", "cancer-classification", "pytorch", "nasnet"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+dependencies = [
+    "torch>=2.0.0",
+    "torchvision>=0.15.0",
+    "timm>=0.9.0",
+    "numpy>=1.24.0",
+    "scikit-learn>=1.3.0",
+    "Pillow>=10.0.0",
+    "matplotlib>=3.7.0",
+    "seaborn>=0.12.0",
+    "tqdm>=4.65.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "black>=23.0.0",
+    "isort>=5.12.0",
+    "flake8>=6.0.0",
+]
+notebook = [
+    "jupyter>=1.0.0",
+    "ipykernel>=6.25.0",
+]
+
+[project.scripts]
+kidney-classify = "main:main"
+
+[project.urls]
+Homepage = "https://github.com/yourusername/amina-opensource"
+Repository = "https://github.com/yourusername/amina-opensource"
+Documentation = "https://github.com/yourusername/amina-opensource#readme"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.black]
+line-length = 100
+target-version = ['py310']
+
+[tool.isort]
+profile = "black"
+line_length = 100
